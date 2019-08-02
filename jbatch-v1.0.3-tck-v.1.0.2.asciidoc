@@ -38,3 +38,6 @@ like OS, JDK/JRE, etc.
 * **Notes:**
 ** Instructions on how to duplicate this run are zipped up within the TCK zip itself, as file **how-to-run-tck-against-jbatch-script.sh**.
 ** This detailed link:tck-results/jbatch/runlog-jbatch-v1.0.3-tck-v1.0.2.txt[execution log] is saved for reference.
+
+* **TODO:**
+Both the TCK binary and the API at this point are still being staged, so we need to update this with final binaries.
