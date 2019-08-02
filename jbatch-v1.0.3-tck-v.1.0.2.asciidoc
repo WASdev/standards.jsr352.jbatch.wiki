@@ -1,6 +1,6 @@
 = TCK Results Summary (JBatch v1.0.3 against TCK v1.0.2 )
 
-* (https://github.com/eclipse-ee4j/batch-api/issues/5)[Link] to Certification Request Issue, which includes other relevant info, 
+* See the https://github.com/eclipse-ee4j/batch-api/issues/5[Certification Request Issue], which includes other relevant info, 
 like OS, JDK/JRE, etc.
 
 == TCK Output Capture
