@@ -19,10 +19,12 @@ like OS, JDK/JRE, etc.
    [testng] ===============================================
 
 ** **Fingerprints of binaries**
-   
+
+**NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
+
 *** TCK ZIP
 
-   SHA256(../jakarta.batch.official.tck-1.0.2.zip)= cd07aaba22bf01285176e6406268e9b822a101b79e5bd7d86170ed1a78e40427
+   SHA256(../jakarta.batch.official.tck-1.0.2.zip)= 26855ba168b814f65af1251cc853dc6455d2f9ecd2b215f06327ec090b32542a
 
 *** Compatible Implementation and Test Helper
 
@@ -31,8 +33,6 @@ like OS, JDK/JRE, etc.
    SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04d49cf1d4c7bcf
    SHA256(jakarta.batch-api-1.0.2.jar)= b403569d31727f870839c38a7c66eeba875b1a9cd24b40c41961dd80b58b3279
    SHA256(sigtestdev-3.0-b12-v20140219.jar)= 9c0b35cc5d3ef94a748b37b40f3609060aa0412c9bdb7c7a3972418721dc2ff0
-
-
 
 
 * **Notes:**

@@ -1,4 +1,4 @@
-Script started on Fri 02 Aug 2019 03:40:53 AM EDT
+Script started on Sun 11 Aug 2019 09:10:31 AM EDT
 ]0;ibmadmin@skr:~/jkbatch[?1034h]0;~/jkbatch
 [32mibmadmin@skr [33m~/jkbatch[0m
 $ ./how-to-run-tck-against-jbatch-script.sh 
@@ -60,51 +60,48 @@ lrwxrwxrwx. 1 root root 37 Aug 15  2018 /etc/alternatives/javaws.1.gz -> /usr/sh
 openjdk version "1.8.0_212"
 OpenJDK Runtime Environment (build 1.8.0_212-b04)
 OpenJDK 64-Bit Server VM (build 25.212-b04, mixed mode)
-+ TCK_DOWNLOAD_URL=https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-1.0.2.zip
++ TCK_DOWNLOAD_URL=https://oss.sonatype.org/content/repositories/staging/jakarta/batch/jakarta.batch.official.tck/1.0.2/jakarta.batch.official.tck-1.0.2.zip
 + cd /home/ibmadmin/jkbatch/
 + rm -rf tckdir
 + mkdir tckdir
 + cd tckdir
 + ls -la .
 total 0
-drwxrwxr-x. 2 ibmadmin ibmadmin  6 Aug  2 03:40 .
-drwxrwxr-x. 3 ibmadmin ibmadmin 82 Aug  2 03:40 ..
-+ wget https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-1.0.2.zip
---2019-08-02 03:41:01--  https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-1.0.2.zip
-Resolving download.eclipse.org (download.eclipse.org)... 198.41.30.199
-Connecting to download.eclipse.org (download.eclipse.org)|198.41.30.199|:443... connected.
-HTTP request sent, awaiting response... 307 Temporary Redirect
-Location: http://mirrors.xmission.com/eclipse/jakartabatch/tck/eftl/jakarta.batch.official.tck-1.0.2.zip [following]
---2019-08-02 03:41:02--  http://mirrors.xmission.com/eclipse/jakartabatch/tck/eftl/jakarta.batch.official.tck-1.0.2.zip
-Resolving mirrors.xmission.com (mirrors.xmission.com)... 198.60.22.13, 2607:fa18:0:3::13
-Connecting to mirrors.xmission.com (mirrors.xmission.com)|198.60.22.13|:80... connected.
+drwxrwxr-x. 2 ibmadmin ibmadmin  6 Aug 11 09:10 .
+drwxrwxr-x. 3 ibmadmin ibmadmin 82 Aug 11 09:10 ..
++ wget https://oss.sonatype.org/content/repositories/staging/jakarta/batch/jakarta.batch.official.tck/1.0.2/jakarta.batch.official.tck-1.0.2.zip
+--2019-08-11 09:10:35--  https://oss.sonatype.org/content/repositories/staging/jakarta/batch/jakarta.batch.official.tck/1.0.2/jakarta.batch.official.tck-1.0.2.zip
+Resolving oss.sonatype.org (oss.sonatype.org)... 34.203.177.218, 18.209.251.103
+Connecting to oss.sonatype.org (oss.sonatype.org)|34.203.177.218|:443... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 2745185 (2.6M) [application/zip]
+Length: 2805731 (2.7M) [application/zip]
 Saving to: ‘jakarta.batch.official.tck-1.0.2.zip’
 
- 0% [                                                                                                                                                                         ] 0           --.-K/s               3% [=====>                                                                                                                                                                   ] 100,956      431KB/s             31% [====================================================>                                                                                                                    ] 862,968     1.83MB/s             72% [=========================================================================================================================>                                               ] 1,990,927   2.92MB/s             100%[========================================================================================================================================================================>] 2,745,185   3.80MB/s   in 0.7s   
+ 0% [                                                                                                                                                                         ] 0           --.-K/s               3% [====>                                                                                                                                                                    ] 99,336       463KB/s              8% [============>                                                                                                                                                            ] 228,504      530KB/s             13% [======================>                                                                                                                                                  ] 381,904      593KB/s             20% [=================================>                                                                                                                                       ] 578,512      674KB/s             28% [==============================================>                                                                                                                          ] 789,328      736KB/s             37% [==============================================================>                                                                                                          ] 1,049,968    816KB/s             47% [==============================================================================>                                                                                          ] 1,327,984    885KB/s             59% [==================================================================================================>                                                                      ] 1,655,728    965KB/s             71% [=======================================================================================================================>                                                 ] 1,997,456   1.01MB/s             77% [=================================================================================================================================>                                       ] 2,162,528   1008KB/s             85% [================================================================================================================================================>                        ] 2,411,584   1020KB/s             96% [=================================================================================================================================================================>       ] 2,702,632   1.02MB/s             100%[========================================================================================================================================================================>] 2,805,731   1.04MB/s   in 2.6s   
 
-2019-08-02 03:41:03 (3.80 MB/s) - ‘jakarta.batch.official.tck-1.0.2.zip’ saved [2745185/2745185]
+2019-08-11 09:10:38 (1.04 MB/s) - ‘jakarta.batch.official.tck-1.0.2.zip’ saved [2805731/2805731]
 
 + rm -rf prereqs
 + mkdir prereqs
 + cd prereqs
 + ls -la .
 total 0
-drwxrwxr-x. 2 ibmadmin ibmadmin  6 Aug  2 03:41 .
-drwxrwxr-x. 3 ibmadmin ibmadmin 65 Aug  2 03:41 ..
+drwxrwxr-x. 2 ibmadmin ibmadmin  6 Aug 11 09:10 .
+drwxrwxr-x. 3 ibmadmin ibmadmin 65 Aug 11 09:10 ..
 + for f in '"$REQUIRED_JARS"'
 + cp /home/ibmadmin/.m2/repository/org/apache/derby/derby/10.10.1.1/derby-10.10.1.1.jar /home/ibmadmin/.m2/repository/com/ibm/jbatch/com.ibm.jbatch.container/1.0.3/com.ibm.jbatch.container-1.0.3.jar /home/ibmadmin/.m2/repository/com/ibm/jbatch/com.ibm.jbatch.spi/1.0.3/com.ibm.jbatch.spi-1.0.3.jar /home/ibmadmin/.m2/repository/net/java/sigtest/sigtestdev/3.0-b12-v20140219/sigtestdev-3.0-b12-v20140219.jar /home/ibmadmin/.m2/repository/jakarta/batch/jakarta.batch-api/1.0.2/jakarta.batch-api-1.0.2.jar .
 + chmod +rx com.ibm.jbatch.container-1.0.3.jar com.ibm.jbatch.spi-1.0.3.jar derby-10.10.1.1.jar jakarta.batch-api-1.0.2.jar sigtestdev-3.0-b12-v20140219.jar
 + ls -la .
 total 3580
-drwxrwxr-x. 2 ibmadmin ibmadmin     186 Aug  2 03:41 .
-drwxrwxr-x. 3 ibmadmin ibmadmin      65 Aug  2 03:41 ..
--rwxrwxr-x. 1 ibmadmin ibmadmin  388172 Aug  2 03:41 com.ibm.jbatch.container-1.0.3.jar
--rwxrwxr-x. 1 ibmadmin ibmadmin   12540 Aug  2 03:41 com.ibm.jbatch.spi-1.0.3.jar
--rwxrwxr-x. 1 ibmadmin ibmadmin 2831358 Aug  2 03:41 derby-10.10.1.1.jar
--rwxrwxr-x. 1 ibmadmin ibmadmin   39860 Aug  2 03:41 jakarta.batch-api-1.0.2.jar
--rwxrwxr-x. 1 ibmadmin ibmadmin  383626 Aug  2 03:41 sigtestdev-3.0-b12-v20140219.jar
+drwxrwxr-x. 2 ibmadmin ibmadmin     186 Aug 11 09:10 .
+drwxrwxr-x. 3 ibmadmin ibmadmin      65 Aug 11 09:10 ..
+-rwxrwxr-x. 1 ibmadmin ibmadmin  388172 Aug 11 09:10 com.ibm.jbatch.container-1.0.3.jar
+-rwxrwxr-x. 1 ibmadmin ibmadmin   12540 Aug 11 09:10 com.ibm.jbatch.spi-1.0.3.jar
+-rwxrwxr-x. 1 ibmadmin ibmadmin 2831358 Aug 11 09:10 derby-10.10.1.1.jar
+-rwxrwxr-x. 1 ibmadmin ibmadmin   39860 Aug 11 09:10 jakarta.batch-api-1.0.2.jar
+-rwxrwxr-x. 1 ibmadmin ibmadmin  383626 Aug 11 09:10 sigtestdev-3.0-b12-v20140219.jar
++ openssl version
+OpenSSL 1.0.2k-fips  26 Jan 2017
 + openssl dgst -sha256 com.ibm.jbatch.container-1.0.3.jar com.ibm.jbatch.spi-1.0.3.jar derby-10.10.1.1.jar jakarta.batch-api-1.0.2.jar sigtestdev-3.0-b12-v20140219.jar
 SHA256(com.ibm.jbatch.container-1.0.3.jar)= a41f24af4e61ec93305a03bcb6cacb7c93180b21346bb7883109c6ca018805ae
 SHA256(com.ibm.jbatch.spi-1.0.3.jar)= 5b1bb33f52aad327b2849553f696a580b41ab6d85b6d34c249897d1797e20571
@@ -112,7 +109,7 @@ SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04
 SHA256(jakarta.batch-api-1.0.2.jar)= b403569d31727f870839c38a7c66eeba875b1a9cd24b40c41961dd80b58b3279
 SHA256(sigtestdev-3.0-b12-v20140219.jar)= 9c0b35cc5d3ef94a748b37b40f3609060aa0412c9bdb7c7a3972418721dc2ff0
 + openssl dgst -sha256 ../jakarta.batch.official.tck-1.0.2.zip
-SHA256(../jakarta.batch.official.tck-1.0.2.zip)= cd07aaba22bf01285176e6406268e9b822a101b79e5bd7d86170ed1a78e40427
+SHA256(../jakarta.batch.official.tck-1.0.2.zip)= 26855ba168b814f65af1251cc853dc6455d2f9ecd2b215f06327ec090b32542a
 + jar xvf ../jakarta.batch.official.tck-1.0.2.zip
   created: jakarta.batch.official.tck-1.0.2/
   created: jakarta.batch.official.tck-1.0.2/artifacts/
@@ -128,22 +125,23 @@ SHA256(../jakarta.batch.official.tck-1.0.2.zip)= cd07aaba22bf01285176e6406268e9b
  inflated: jakarta.batch.official.tck-1.0.2/lib/jakarta.inject-api-1.0.jar
  inflated: jakarta.batch.official.tck-1.0.2/lib/xmlunit-1.3.jar
  inflated: jakarta.batch.official.tck-1.0.2/lib/jakarta.enterprise.cdi-api-2.0.1.jar
- inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java6.sig
- inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java7.sig
- inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java8.sig
-  created: jakarta.batch.official.tck-1.0.2/doc/
- inflated: jakarta.batch.official.tck-1.0.2/doc/batch-tck-reference-guide.adoc
  inflated: jakarta.batch.official.tck-1.0.2/LICENSE_EFTL.md
  inflated: jakarta.batch.official.tck-1.0.2/NOTICE.md
  inflated: jakarta.batch.official.tck-1.0.2/README.md
  inflated: jakarta.batch.official.tck-1.0.2/CoverageStatement.md
- inflated: jakarta.batch.official.tck-1.0.2/how-to-run-tck-against-jbatch-script.sh
+  created: jakarta.batch.official.tck-1.0.2/doc/
+ inflated: jakarta.batch.official.tck-1.0.2/doc/how-to-run-tck-against-jbatch-script.sh
+ inflated: jakarta.batch.official.tck-1.0.2/doc/batch-tck-reference-guide-1.0.2.html
+ inflated: jakarta.batch.official.tck-1.0.2/doc/batch-tck-reference-guide-1.0.2.pdf
  inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-tck-impl-SE-suite.xml
  inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-tck-impl-EE-suite.xml
  inflated: jakarta.batch.official.tck-1.0.2/build.xml
  inflated: jakarta.batch.official.tck-1.0.2/sigtest.build.xml
  inflated: jakarta.batch.official.tck-1.0.2/batch-sigtest-tck.properties
  inflated: jakarta.batch.official.tck-1.0.2/batch-tck.properties
+ inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java6.sig
+ inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java7.sig
+ inflated: jakarta.batch.official.tck-1.0.2/artifacts/batch-api-sigtest-java8.sig
 + cd jakarta.batch.official.tck-1.0.2
 + java -jar ../sigtestdev-3.0-b12-v20140219.jar SignatureTest -static -package javax.batch -filename artifacts/batch-api-sigtest-java8.sig -classpath ../jakarta.batch-api-1.0.2.jar:/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.212.b04-0.el7_6.x86_64/jre//lib/rt.jar:lib/jakarta.inject-api-1.0.jar:lib/jakarta.enterprise.cdi-api-2.0.1.jar
 SignatureTest report
@@ -196,7 +194,7 @@ Buildfile: /home/ibmadmin/jkbatch/tckdir/prereqs/jakarta.batch.official.tck-1.0.
 init:
 
 run:
-   [testng] [TestNGAntTask] TESTNG PASSED @/tmp/testng4627392460301663947 WHICH CONTAINS:
+   [testng] [TestNGAntTask] TESTNG PASSED @/tmp/testng6528539676665940351 WHICH CONTAINS:
    [testng]   -d
    [testng]   /home/ibmadmin/jkbatch/tckdir/prereqs/jakarta.batch.official.tck-1.0.2/results
    [testng]   -suitename
@@ -211,21 +209,21 @@ run:
    [testng] [TestNG] Running:
    [testng]   /home/ibmadmin/jkbatch/tckdir/prereqs/jakarta.batch.official.tck-1.0.2/artifacts/batch-tck-impl-SE-suite.xml
    [testng] 
-   [testng] Aug 02, 2019 3:41:14 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createSchema
+   [testng] Aug 11, 2019 9:10:51 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createSchema
    [testng] INFO: JBATCH schema does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:14 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:51 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: CHECKPOINTDATA table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:14 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:52 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: JOBINSTANCEDATA table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:14 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:52 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: EXECUTIONINSTANCEDATA table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:15 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:52 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: STEPEXECUTIONINSTANCEDATA table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:15 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:52 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: JOBSTATUS table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:15 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
+   [testng] Aug 11, 2019 9:10:52 AM com.ibm.jbatch.container.services.impl.JDBCPersistenceManagerImpl createIfNotExists
    [testng] INFO: STEPSTATUS table does not exists. Trying to create it.
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: read fail immediate
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -246,7 +244,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -269,7 +267,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: process fail immediate
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:436)
@@ -290,7 +288,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -313,7 +311,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: writer fail immediate
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:504)
@@ -332,7 +330,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:21 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:10:58 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -353,7 +351,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:10:59 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 5
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -374,7 +372,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:10:59 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -397,7 +395,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:10:59 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -418,7 +416,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:10:59 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -441,7 +439,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:00 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -462,7 +460,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:22 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:00 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -485,7 +483,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:23 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:00 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -506,7 +504,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:23 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:00 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -529,7 +527,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:23 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:01 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -550,7 +548,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:23 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:01 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -573,7 +571,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:29 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:06 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -594,7 +592,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:29 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:06 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -617,7 +615,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:45 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:22 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 2
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -638,7 +636,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:41:45 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:22 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -661,9 +659,9 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:02 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
-   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@7fb708a3
+   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@11cbdbcb
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:436)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:262)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
@@ -675,14 +673,14 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
-   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@7fb708a3
+   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@11cbdbcb
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:86)
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:31)
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemProcessorProxy.processItem(ItemProcessorProxy.java:34)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:02 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -693,19 +691,19 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
-   [testng] Caused by: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@7fb708a3
+   [testng] Caused by: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@11cbdbcb
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:436)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:262)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
    [testng] 	... 8 more
-   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@7fb708a3
+   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@11cbdbcb
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:86)
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:31)
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemProcessorProxy.processItem(ItemProcessorProxy.java:34)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyChildException: fail on purpose with MyChildException
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -726,7 +724,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -749,7 +747,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyChildException: fail on purpose with MyChildException
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -770,7 +768,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:40 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -793,7 +791,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:11:41 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on write iteration = 5
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:504)
@@ -812,7 +810,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:11:41 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -833,8 +831,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-
-   [testng] Aug 02, 2019 3:42:49 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:26 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -855,7 +852,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:49 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:26 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -878,7 +875,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:51 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:28 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: Testing getException
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -899,7 +896,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:28 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -922,7 +919,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:51 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:29 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: Testing getException
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ChunkListenerProxy.beforeChunk(ChunkListenerProxy.java:47)
@@ -940,7 +937,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ChunkListenerProxy.beforeChunk(ChunkListenerProxy.java:44)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:29 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -960,7 +957,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ChunkListenerProxy.beforeChunk(ChunkListenerProxy.java:44)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:32 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 23
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -983,30 +980,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 12 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
-   [testng] SEVERE: Failure in Read-Process-Write Loop
-   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 23
-   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
-   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:255)
-   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
-   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
-   [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.execute(BaseStepControllerImpl.java:149)
-   [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:112)
-   [testng] 	at com.ibm.jbatch.container.impl.JobThreadRootControllerImpl.originateExecutionOnThread(JobThreadRootControllerImpl.java:110)
-   [testng] 	at com.ibm.jbatch.container.util.BatchWorkUnit.run(BatchWorkUnit.java:80)
-   [testng] 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
-   [testng] 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-   [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
-   [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
-   [testng] 	at java.lang.Thread.run(Thread.java:748)
-   [testng] Caused by: java.lang.Exception: fail on purpose on idx = 23
-   [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.DoSomethingArrayItemReaderImpl.readItem(DoSomethingArrayItemReaderImpl.java:138)
-   [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.DoSomethingArrayItemReaderImpl.readItem(DoSomethingArrayItemReaderImpl.java:33)
-   [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemReaderProxy.readItem(ItemReaderProxy.java:68)
-   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
-   [testng] 	... 12 more
-   [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:32 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1031,7 +1005,30 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 12 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:32 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] SEVERE: Failure in Read-Process-Write Loop
+   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 23
+   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
+   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:255)
+   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
+   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
+   [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.execute(BaseStepControllerImpl.java:149)
+   [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:112)
+   [testng] 	at com.ibm.jbatch.container.impl.JobThreadRootControllerImpl.originateExecutionOnThread(JobThreadRootControllerImpl.java:110)
+   [testng] 	at com.ibm.jbatch.container.util.BatchWorkUnit.run(BatchWorkUnit.java:80)
+   [testng] 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+   [testng] 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+   [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+   [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+   [testng] 	at java.lang.Thread.run(Thread.java:748)
+   [testng] Caused by: java.lang.Exception: fail on purpose on idx = 23
+   [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.DoSomethingArrayItemReaderImpl.readItem(DoSomethingArrayItemReaderImpl.java:138)
+   [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.DoSomethingArrayItemReaderImpl.readItem(DoSomethingArrayItemReaderImpl.java:33)
+   [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemReaderProxy.readItem(ItemReaderProxy.java:68)
+   [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
+   [testng] 	... 12 more
+   [testng] 
+   [testng] Aug 11, 2019 9:12:32 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1056,7 +1053,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 12 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:32 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1069,7 +1066,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:33 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1088,7 +1085,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:33 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1101,7 +1098,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:33 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1120,7 +1117,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:33 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1133,7 +1130,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1152,7 +1149,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1165,7 +1162,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1184,7 +1181,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1197,7 +1194,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1216,7 +1213,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:42:55 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:34 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1229,7 +1226,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:00 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:39 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail this partition on purpose in MyPartitionedBatchlet.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1248,7 +1245,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 11 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:00 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:39 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: One or more partitions failed
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.rollbackPartitionedStepAndThrowExc(PartitionedStepControllerImpl.java:529)
    [testng] 	at com.ibm.jbatch.container.impl.PartitionedStepControllerImpl.checkFinishedPartitions(PartitionedStepControllerImpl.java:512)
@@ -1261,7 +1258,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:02 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:41 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.IllegalArgumentException: Purposefully failing on execution == 1
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1278,9 +1275,9 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:03 AM com.ibm.jbatch.container.jobinstance.JobExecutionHelper validateJobExecutionIsMostRecent
+   [testng] Aug 11, 2019 9:12:42 AM com.ibm.jbatch.container.jobinstance.JobExecutionHelper validateJobExecutionIsMostRecent
    [testng] WARNING: ExecutionId: 180 is not the most recent execution.
-   [testng] Aug 02, 2019 3:43:03 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:42 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: null, and stack trace: java.lang.NullPointerException
    [testng] 	at com.ibm.jbatch.container.impl.DecisionControllerImpl.setPreviousStepExecutions(DecisionControllerImpl.java:100)
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.getNextElementController(ExecutionTransitioner.java:197)
@@ -1291,9 +1288,9 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:08 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
-   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@6e11a136
+   [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@39690f47
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:436)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:262)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
@@ -1305,14 +1302,14 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
-   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@6e11a136
+   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@39690f47
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:86)
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:31)
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemProcessorProxy.processItem(ItemProcessorProxy.java:34)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:08 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1323,19 +1320,19 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
-   [testng] Caused by: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@6e11a136
+   [testng] Caused by: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@39690f47
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:436)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readAndProcess(ChunkStepControllerImpl.java:262)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:622)
    [testng] 	... 8 more
-   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@6e11a136
+   [testng] Caused by: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on idx = [I@39690f47
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:86)
    [testng] 	at com.ibm.jbatch.tck.artifacts.specialized.SkipProcessor.processItem(SkipProcessor.java:31)
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.ItemProcessorProxy.processItem(ItemProcessorProxy.java:34)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.processItem(ChunkStepControllerImpl.java:410)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:08 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyChildException: fail on purpose with MyChildException
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1356,7 +1353,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:08 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1379,7 +1376,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:09 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: com.ibm.jbatch.tck.artifacts.reusable.MyParentException: fail on purpose on write iteration = 5
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:504)
@@ -1398,7 +1395,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:09 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:47 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1419,11 +1416,11 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.writeChunk(ChunkStepControllerImpl.java:481)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:11 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
+   [testng] Aug 11, 2019 9:12:50 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
    [testng] WARNING: No execution element found with id = flow1step3
-   [testng] Aug 02, 2019 3:43:11 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
+   [testng] Aug 11, 2019 9:12:50 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
    [testng] WARNING: Problem transitioning to next execution element.
-   [testng] Aug 02, 2019 3:43:11 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:50 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: Problem transitioning to next execution element., and stack trace: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Problem transitioning to next execution element.
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:147)
    [testng] 	at com.ibm.jbatch.container.impl.FlowControllerImpl.execute(FlowControllerImpl.java:72)
@@ -1444,7 +1441,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:143)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:11 AM com.ibm.jbatch.container.util.BatchWorkUnit run
+   [testng] Aug 11, 2019 9:12:50 AM com.ibm.jbatch.container.util.BatchWorkUnit run
    [testng] WARNING: Caught throwable from run().  Stack trace: java.lang.NullPointerException
    [testng] 	at com.ibm.jbatch.container.impl.FlowInSplitThreadRootControllerImpl.batchStatusFailedFromException(FlowInSplitThreadRootControllerImpl.java:50)
    [testng] 	at com.ibm.jbatch.container.impl.JobThreadRootControllerImpl.originateExecutionOnThread(JobThreadRootControllerImpl.java:125)
@@ -1456,7 +1453,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:11 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:50 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: null, and stack trace: java.lang.NullPointerException
    [testng] 	at com.ibm.jbatch.container.impl.SplitControllerImpl.aggregateTerminatingStatusFromSingleFlow(SplitControllerImpl.java:220)
    [testng] 	at com.ibm.jbatch.container.impl.SplitControllerImpl.waitForCompletionAndAggregateStatus(SplitControllerImpl.java:199)
@@ -1469,11 +1466,11 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
    [testng] WARNING: No execution element found with id = step1
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
    [testng] WARNING: Problem transitioning to next execution element.
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: Problem transitioning to next execution element., and stack trace: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Problem transitioning to next execution element.
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:147)
    [testng] 	at com.ibm.jbatch.container.impl.FlowControllerImpl.execute(FlowControllerImpl.java:72)
@@ -1491,7 +1488,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:143)
    [testng] 	... 7 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception on purpose
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1508,7 +1505,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception on purpose
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1525,7 +1522,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:12 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception on purpose
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1542,7 +1539,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:13 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl rethrowWithMsg
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl rethrowWithMsg
    [testng] WARNING: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step3, tried to start step for the 4 time, but startLimit = 3 : Stack trace: java.lang.IllegalStateException: For stepId: step3, tried to start step for the 4 time, but startLimit = 3
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.shouldStepBeExecutedOnRestart(BaseStepControllerImpl.java:362)
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.shouldStepBeExecuted(BaseStepControllerImpl.java:313)
@@ -1554,7 +1551,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:13 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:51 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step3, tried to start step for the 4 time, but startLimit = 3, and stack trace: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step3, tried to start step for the 4 time, but startLimit = 3
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.rethrowWithMsg(BaseStepControllerImpl.java:470)
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.rethrowWithWarning(BaseStepControllerImpl.java:474)
@@ -1571,7 +1568,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.execute(BaseStepControllerImpl.java:126)
    [testng] 	... 6 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:13 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:52 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception on purpose
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1588,7 +1585,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:13 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:52 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception on purpose
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1605,7 +1602,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:14 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl rethrowWithMsg
+   [testng] Aug 11, 2019 9:12:53 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl rethrowWithMsg
    [testng] WARNING: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step4, tried to start step for the 4 time, but startLimit = 3 : Stack trace: java.lang.IllegalStateException: For stepId: step4, tried to start step for the 4 time, but startLimit = 3
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.shouldStepBeExecutedOnRestart(BaseStepControllerImpl.java:362)
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.shouldStepBeExecuted(BaseStepControllerImpl.java:313)
@@ -1617,7 +1614,7 @@ run:
    [testng] 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
    [testng] 	at java.lang.Thread.run(Thread.java:748)
    [testng] 
-   [testng] Aug 02, 2019 3:43:14 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:53 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step4, tried to start step for the 4 time, but startLimit = 3, and stack trace: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Caught throwable while determining if step should be executed.  Failing job. ; Caught exception/error: For stepId: step4, tried to start step for the 4 time, but startLimit = 3
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.rethrowWithMsg(BaseStepControllerImpl.java:470)
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.rethrowWithWarning(BaseStepControllerImpl.java:474)
@@ -1634,7 +1631,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.BaseStepControllerImpl.execute(BaseStepControllerImpl.java:126)
    [testng] 	... 6 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:14 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:53 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.IllegalArgumentException: Purposefully failing on execution == 1
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1651,7 +1648,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:15 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:54 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: Fail on purpose in BatchletUsingStepContextImpl.process()
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1668,11 +1665,11 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:16 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
+   [testng] Aug 11, 2019 9:12:55 AM com.ibm.jbatch.container.navigator.AbstractNavigatorImpl getExecutionElementFromId
    [testng] WARNING: No execution element found with id = unknown
-   [testng] Aug 02, 2019 3:43:16 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
+   [testng] Aug 11, 2019 9:12:55 AM com.ibm.jbatch.container.impl.ExecutionTransitioner doExecutionLoop
    [testng] WARNING: Problem transitioning to next execution element.
-   [testng] Aug 02, 2019 3:43:16 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
+   [testng] Aug 11, 2019 9:12:55 AM com.ibm.jbatch.container.impl.JobThreadRootControllerImpl logWarning
    [testng] WARNING: Caught throwable in main execution loop with Throwable message: Problem transitioning to next execution element., and stack trace: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Problem transitioning to next execution element.
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:147)
    [testng] 	at com.ibm.jbatch.container.impl.JobThreadRootControllerImpl.originateExecutionOnThread(JobThreadRootControllerImpl.java:110)
@@ -1688,7 +1685,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ExecutionTransitioner.doExecutionLoop(ExecutionTransitioner.java:143)
    [testng] 	... 5 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:17 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:56 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.RuntimeException: Throwing exception to confirm fail+restart handling on unchecked exceptions.
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1705,7 +1702,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:20 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:59 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose, execution1
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1722,9 +1719,9 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:21 AM com.ibm.jbatch.container.api.impl.JobOperatorImpl abandon
+   [testng] Aug 11, 2019 9:12:59 AM com.ibm.jbatch.container.api.impl.JobOperatorImpl abandon
    [testng] WARNING: Job Execution: 291 is still running
-   [testng] Aug 02, 2019 3:43:21 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:12:59 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1745,7 +1742,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:21 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:12:59 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1768,7 +1765,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:21 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:00 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1789,7 +1786,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:21 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:00 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1812,7 +1809,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:22 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:01 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1833,7 +1830,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:22 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:01 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1856,7 +1853,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1877,7 +1874,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1900,7 +1897,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1921,7 +1918,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -1944,7 +1941,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose, execution1
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:36)
    [testng] 	at com.ibm.jbatch.container.impl.BatchletStepControllerImpl.invokeBatchlet(BatchletStepControllerImpl.java:80)
@@ -1961,9 +1958,9 @@ run:
    [testng] 	at com.ibm.jbatch.container.artifact.proxy.BatchletProxy.process(BatchletProxy.java:33)
    [testng] 	... 9 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:24 AM com.ibm.jbatch.container.jobinstance.JobExecutionHelper validateJobInstanceNotCompleteOrAbandonded
+   [testng] Aug 11, 2019 9:13:03 AM com.ibm.jbatch.container.jobinstance.JobExecutionHelper validateJobInstanceNotCompleteOrAbandonded
    [testng] WARNING: Abandoned job instance = 252
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -1984,7 +1981,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2007,7 +2004,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2028,7 +2025,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2051,7 +2048,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2072,7 +2069,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2095,7 +2092,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2116,7 +2113,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2139,7 +2136,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2160,7 +2157,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2183,7 +2180,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2204,7 +2201,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2227,7 +2224,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2248,7 +2245,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2271,7 +2268,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2292,7 +2289,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2315,7 +2312,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2336,7 +2333,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2359,7 +2356,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2380,7 +2377,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2403,7 +2400,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2424,7 +2421,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:04 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2447,7 +2444,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:05 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2468,7 +2465,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:05 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2491,7 +2488,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
+   [testng] Aug 11, 2019 9:13:05 AM com.ibm.jbatch.container.impl.ChunkStepControllerImpl invokeChunk
    [testng] SEVERE: Failure in Read-Process-Write Loop
    [testng] com.ibm.jbatch.container.exception.BatchContainerRuntimeException: java.lang.Exception: fail on purpose on idx = 12
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:354)
@@ -2512,7 +2509,7 @@ run:
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.readItem(ChunkStepControllerImpl.java:321)
    [testng] 	... 10 more
    [testng] 
-   [testng] Aug 02, 2019 3:43:25 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
+   [testng] Aug 11, 2019 9:13:05 AM com.ibm.jbatch.container.impl.BaseStepControllerImpl execute
    [testng] WARNING: Caught exception executing step: com.ibm.jbatch.container.exception.BatchContainerRuntimeException: Failure in Read-Process-Write Loop
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeChunk(ChunkStepControllerImpl.java:685)
    [testng] 	at com.ibm.jbatch.container.impl.ChunkStepControllerImpl.invokeCoreStep(ChunkStepControllerImpl.java:763)
@@ -2699,21 +2696,18 @@ run:
    [testng] Total tests run: 152, Failures: 0, Skips: 0
    [testng] ===============================================
    [testng] 
-   [testng] [TestNG] Time taken by org.testng.reporters.XMLReporter@3830f1c0: 119 ms
-   [testng] [TestNG] Time taken by org.testng.reporters.SuiteHTMLReporter@cac736f: 158 ms
-   [testng] [TestNG] Time taken by org.testng.reporters.EmailableReporter2@73a28541: 24 ms
+   [testng] [TestNG] Time taken by org.testng.reporters.XMLReporter@3830f1c0: 152 ms
+   [testng] [TestNG] Time taken by org.testng.reporters.SuiteHTMLReporter@cac736f: 126 ms
+   [testng] [TestNG] Time taken by org.testng.reporters.EmailableReporter2@73a28541: 16 ms
    [testng] [TestNG] Time taken by [FailedReporter passed=0 failed=0 skipped=0]: 1 ms
-   [testng] [TestNG] Time taken by org.testng.reporters.jq.Main@7de26db8: 104 ms
-   [testng] [TestNG] Time taken by org.testng.reporters.JUnitReportReporter@782830e: 71 ms
+   [testng] [TestNG] Time taken by org.testng.reporters.jq.Main@7de26db8: 113 ms
+   [testng] [TestNG] Time taken by org.testng.reporters.JUnitReportReporter@782830e: 25 ms
 
 BUILD SUCCESSFUL
-Total time: 2 minutes 18 seconds
-]0;ibmadmin@skr:~/jkbatch]0;~/jkbatch
-[32mibmadmin@skr [33m~/jkbatch[0m
-$ 
+Total time: 2 minutes 22 seconds
 ]0;ibmadmin@skr:~/jkbatch]0;~/jkbatch
 [32mibmadmin@skr [33m~/jkbatch[0m
 $ exit
 exit
 
-Script done on Fri 02 Aug 2019 03:43:45 AM EDT
+Script done on Sun 11 Aug 2019 09:13:08 AM EDT
