@@ -19,7 +19,7 @@ like OS, JDK/JRE, etc.
    [testng] ===============================================
 
 ** **Fingerprints of binaries**
-
++
 **NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
 
 *** TCK ZIP
