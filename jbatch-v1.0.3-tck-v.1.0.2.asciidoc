@@ -3,6 +3,12 @@
 * See the https://github.com/eclipse-ee4j/batch-api/issues/5[Certification Request Issue], which includes other relevant info, 
 like OS, JDK/JRE, etc.
 
+== TCK Binary ran against
+
+Jakarta Batch TCK Version 1.0.2 - (_will be_) available for official download at URL: https://download.eclipse.org/jakartaee/batch/1.0/eclipse-batch-tck-1.0.2.zip.   
+
+Provisional results were obtained via running against staged zip https://oss.sonatype.org/content/repositories/staging/jakarta/batch/jakarta.batch.official.tck/1.0.2/jakarta.batch.official.tck-1.0.2.zip[here]. 
+
 == TCK Output Capture
 
 * *Results Summary:* 
