@@ -1,102 +1,55 @@
 = TCK Results Summary (JBatch v2.0.0-M6 against TCK v2.0.0-M4 )
 
-* See the https://github.com/eclipse-ee4j/batch-api/issues/5[Certification Request Issue], which includes other relevant info, 
+* See the https://github.com/eclipse-ee4j/batch-api/issues/110[Certification Request Issue], which includes other relevant info, 
 like OS, JDK/JRE, etc.
+* Instructions on how to duplicate this run are zipped up within the TCK zip itself.   We also provide a link to the file in the batch-tck **master** branch, but note the link to https://github.com/eclipse-ee4j/batch-tck/blob/master/jakarta.batch.official.tck/otherFiles/how-to-run-tck-against-jbatch-script.sh[**how-to-run-tck-against-jbatch-script.sh**] may not correspond exactly to what was used to reproduce the execution log recorded here. 
+* The complete execution log is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.0.0-M6-tck-v2.0.0-M4.tar.gz[here].
 
 == TCK Binary ran against
 
-Jakarta Batch TCK Version 1.0.2 - (_will be_) available for official download at URL: https://download.eclipse.org/jakartaee/batch/1.0/eclipse-batch-tck-1.0.2.zip.   
+Jakarta Batch TCK Version 2.0.0-M4 - The final Version 2.0.0 TCK (_will be_) available for official download at URL: https://download.eclipse.org/jakartaee/batch/2.0/jakarta.batch.official.tck-2.0.0.zip
 
-Provisional results were obtained via running against staged zip https://oss.sonatype.org/content/repositories/staging/jakarta/batch/jakarta.batch.official.tck/1.0.2/jakarta.batch.official.tck-1.0.2.zip[here]. 
+Provisional results were obtained via running against milestone release: https://repo1.maven.org/maven2/jakarta/batch/jakarta.batch.official.tck/2.0.0-M4/jakarta.batch.official.tck-2.0.0-M4.zip .
 
 == TCK Output Capture
 
 * *Results Summary:* 
-** **Signature Test**
-*** *Java Version(s) Tested:*  Java 8
+** *Java Version(s) Tested:*  Java 8, Java 11
 
-  STATUS:Passed.
-
-** **Implementation Test NG suite**
+*** **TestNG Test**, With Java 8
 
    [testng] ===============================================
    [testng] Jakarta Batch TCK SE
    [testng] Total tests run: 152, Failures: 0, Skips: 0
    [testng] ===============================================
 
-** **Fingerprints of binaries**
-+
-**NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
-
-*** TCK ZIP
-
-   SHA256(../jakarta.batch.official.tck-1.0.2.zip)= 26855ba168b814f65af1251cc853dc6455d2f9ecd2b215f06327ec090b32542a
-
-*** Compatible Implementation and Test Helper
-
-   SHA256(com.ibm.jbatch.container-1.0.3.jar)= a41f24af4e61ec93305a03bcb6cacb7c93180b21346bb7883109c6ca018805ae
-   SHA256(com.ibm.jbatch.spi-1.0.3.jar)= 5b1bb33f52aad327b2849553f696a580b41ab6d85b6d34c249897d1797e20571
-   SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04d49cf1d4c7bcf
-   SHA256(jakarta.batch-api-1.0.2.jar)= b403569d31727f870839c38a7c66eeba875b1a9cd24b40c41961dd80b58b3279
-   SHA256(sigtestdev-3.0-b12-v20140219.jar)= 9c0b35cc5d3ef94a748b37b40f3609060aa0412c9bdb7c7a3972418721dc2ff0
-
-
-* **Notes:**
-** Instructions on how to duplicate this run are zipped up within the TCK zip itself, as file **how-to-run-tck-against-jbatch-script.sh**.
-** This detailed link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v1.0.3-tck-v1.0.2.txt[execution log] is saved for reference.
-
-= Update - July 25, 2020
-
-== Correct, final version of Jakarta Batch API v1.0.2 release used
-
-We have a small correction to make since the earlier run used to achieve certification did not use the final Jakarta Batch API, but rather used an early, staged version.
-
-As mentioned in the certification issue, there's a "chicken and egg" problem in that the certification of the compatible impl is needed to finalize the specification... but at the time the first certification request issue (e.g. this issue) is being written up, the specification is not yet finalized.
-
-For clarity, we reproduce below, the same documentation originally provided but this time against the correct v1.0.2 API JAR:
-
-== TCK Binary ran against
-
-Jakarta Batch TCK Version 1.0.2 - available for official download at URL: https://download.eclipse.org/jakartaee/batch/1.0/jakarta.batch.official.tck-1.0.2.zip
-
-== TCK Output Capture
-
-* *Results Summary:* 
-** **Signature Test**
-*** *Java Version(s) Tested:*  Java 8
+*** **Signature Test**, With Java 8
 
   STATUS:Passed.
 
-** **Implementation Test NG suite**
+*** **TestNG Test**, With Java 11
 
    [testng] ===============================================
    [testng] Jakarta Batch TCK SE
    [testng] Total tests run: 152, Failures: 0, Skips: 0
    [testng] ===============================================
 
-** **Fingerprints of binaries**
+*** **Signature Test**, With Java 11
+
+  STATUS:Passed.
+
+* **Fingerprints of binaries**
 +
 **NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
 
 *** TCK ZIP
-```
-    SHA256(../jakarta.batch.official.tck-1.0.2.zip)= 26855ba168b814f65af1251cc853dc6455d2f9ecd2b215f06327ec090b32542a
-```
 
-*** Compatible Implementation and Test Utility
-```
-    SHA256(com.ibm.jbatch.container-1.0.3.jar)= a41f24af4e61ec93305a03bcb6cacb7c93180b21346bb7883109c6ca018805ae
+    SHA256(../jakarta.batch.official.tck-2.0.0-M4.zip)= ffd83c0f71d73dde2f9ee3db7355a7a9e92b1f661266334b94e064be1276d82d
 
-    SHA256(com.ibm.jbatch.spi-1.0.3.jar)= 5b1bb33f52aad327b2849553f696a580b41ab6d85b6d34c249897d1797e20571
+*** Compatible Implementation and Test Utilities
 
+    SHA256(com.ibm.jbatch.container-2.0.0-M6.jar)= 9f736cce0e8800cd6dafa6ed575d72bf15966f85854d85710721e0074d7140d9
+    SHA256(com.ibm.jbatch.spi-2.0.0-M6.jar)= b7b27161faddd37dc39ef7763e037fa769f42bc36a5f3146945849ade56e62aa
     SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04d49cf1d4c7bcf
-
-    SHA256(jakarta.batch-api-1.0.2.jar)= ee77108574e8d23b29fa1606c2094b85fbbf4d0d77d0b61bd6bf63cce7d01741
-
+    SHA256(jakarta.batch-api-2.0.0-M6.jar)= cee887de12792be4fd4feff7436dd7a0eafb50680ccd50d8b935fdd02d725b3e
     SHA256(sigtestdev-3.0-b12-v20140219.jar)= 9c0b35cc5d3ef94a748b37b40f3609060aa0412c9bdb7c7a3972418721dc2ff0
-```
-
-
-* **Notes:**
-** Instructions on how to duplicate this run are zipped up within the TCK zip itself, in file **how-to-run-tck-against-jbatch-script.sh**, and a copy that reflects the July 2020 updated execution of the Batch 1.0 certification run can be found https://github.com/eclipse-ee4j/batch-tck/blob/jakarta-ee8-certification/jakarta.batch.official.tck/otherFiles/how-to-run-tck-against-jbatch-script.sh[here]. 
-** This detailed link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v1.0.3-tck-v1.0.2-update.txt[update execution log] is saved for reference, for the July 2020 execution of this update.
