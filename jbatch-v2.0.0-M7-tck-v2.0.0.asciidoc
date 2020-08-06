@@ -67,9 +67,9 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 * We produce an https://hub.docker.com/repository/docker/scottkurz/jbatch-2.0-tck-run[image repository] with a set of four tags, covering each combination of OpenJDK 8, 11 with each of the HotSpot and OpenJ9 JVMs.
 
 * Each image can be run and the TCK executed simply by executing the **how-to-run-tck-against-jbatch-script.sh** within a container created from the image, e.g.:
-1. docker run -it scottkurz/jbatch-2.0-tck-run:jbatch-2.0.0-M7-openjdk11
-2. [java_user@f7bc294aa02f ~]$  ./how-to-run-tck-against-jbatch-script.sh
-3. _Look at, and manually analyze results_
+** `docker run -it scottkurz/jbatch-2.0-tck-run:jbatch-2.0.0-M7-openjdk11`
+** `[java_user@f7bc294aa02f ~]$  ./how-to-run-tck-against-jbatch-script.sh`
+** _Look at, and manually analyze results_
 
 == REFERENCES
 
