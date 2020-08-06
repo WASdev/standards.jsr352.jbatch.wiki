@@ -1,17 +1,3 @@
-= TCK Results Summary (JBatch v2.0.0 against TCK v2.0.0)
-
-== NOTE: This was run on a pre-release JBatch commit
-
-https://github.com/WASdev/standards.jsr352.jbatch/commit/00972b3673daa6a2914ad07109e1b192063375d5
-
-It uses the 2.0.0 version but has NOT been released ! 
-
-== REFERENCES
-
-* See the https://github.com/eclipse-ee4j/batch-api/issues/110[Certification Request Issue], which includes other relevant info, 
-like OS, JDK/JRE, etc.
-* Instructions on how to duplicate this run are zipped up within the TCK zip itself.   We also provide a link to the file in the batch-tck **master** branch, but note the link to https://github.com/eclipse-ee4j/batch-tck/blob/master/jakarta.batch.official.tck/otherFiles/how-to-run-tck-against-jbatch-script.sh[**how-to-run-tck-against-jbatch-script.sh**] may not correspond exactly to what was used to reproduce the execution log recorded here. 
-* The complete execution log is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.0.0-00972b3-tck-v2.0.0.tar.gz[here].
 
 == TCK Binary ran against
 
@@ -57,11 +43,11 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 
 *** Compatible Implementation and Test Utilities
 
-    SHA256(com.ibm.jbatch.container-2.0.0.jar)= fcaf32a587f9f1c48d7c1ac307b2f2290fe9dd5fae90bf9daab1527aa9f6b8a9
-    SHA256(com.ibm.jbatch.spi-2.0.0.jar)= bab7cc7ecddf9c4a5b382137432b463dac4b4d91ac5bb8455918c028960b975e
+    SHA256(com.ibm.jbatch.container-2.0.0-M7.jar)= fd13fb29b8b8c20205237380f16311769b87c1673918155daca8d887461893c9
+    SHA256(com.ibm.jbatch.spi-2.0.0-M7.jar)= a92681fd993b0ffef44b34e8b6b0a8f939be2047e91ad3d1973ce256c7e18c75
     SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04d49cf1d4c7bcf
     SHA256(istack-commons-runtime-4.0.0-M3.jar)= 6e404473392de03fe29bb59c818e801b90c4341d50bc14d32fc55a1a2a304f03
-    SHA256(jakarta.activation-2.0.0.jar)= 0bb5b028bdf056dd2c39c57d99f3028260bde1ea9f4721d9b4c3d21bff544c26
+    SHA256(jakarta.activation-2.0.0.jar)= db9c7e30f4d61ec33fd47942c9b7cf6e094025e7d5d8e20db73fce5a912a4366
     SHA256(jakarta.batch-api-2.0.0.jar)= 201ca447b4d70c91009bdeb3995411ab541959e8f47cee9153a6ebc78954d1ce
     SHA256(jakarta.enterprise.cdi-api-3.0.0.jar)= 74ec659d7cf73ccd97fffece9d89b6a09c0c64b09062c18e985fc447353601d7
     SHA256(jakarta.inject-api-2.0.0.jar)= 842ccf3b892aca3fbd384c99d1516a8b7c448c55cee560ab2724488016198706
@@ -69,3 +55,23 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
     SHA256(jaxb-core-3.0.0-M4.jar)= 05116e33cd61e2b19636e6d5cc262d7525966cf018e16307fde6b391f49f6ba4
     SHA256(jaxb-runtime-3.0.0-M4.jar)= f876b13afeecff56e1425bd8f351aa4eeee73837d18e76c7014e183fde3a4c96
     SHA256(sigtestdev-3.0-b12-v20140219.jar)= 9c0b35cc5d3ef94a748b37b40f3609060aa0412c9bdb7c7a3972418721dc2ff0
+
+== How To Reproduce
+
+=== Starting Point 
+* The starting point is the template script in the official batch-tck **master** branch source:  https://github.com/eclipse-ee4j/batch-tck/blob/master/jakarta.batch.official.tck/otherFiles/how-to-run-tck-against-jbatch-script.sh[**how-to-run-tck-against-jbatch-script.sh**].  
+* We go on to make several changes to that script without trying to check that into the batch-tck and rebuild the TCK zip, since that would change the fingerprint of the TCK zip and require a new run, even for a trivial doc change.
+
+=== Docker automation
+
+* We produce an https://hub.docker.com/repository/docker/scottkurz/jbatch-2.0-tck-run[image repository] with a set of four tags, covering each combination of OpenJDK 8, 11 with each of the HotSpot and OpenJ9 JVMs.
+
+* Each image can be run and the TCK executed simply by executing the **how-to-run-tck-against-jbatch-script.sh** within a container created from the image, e.g.:
+1. docker run -it scottkurz/jbatch-2.0-tck-run:jbatch-2.0.0-M7-openjdk11
+2. [java_user@f7bc294aa02f ~]$  ./how-to-run-tck-against-jbatch-script.sh
+3. _Look at, and manually analyze results_
+
+== REFERENCES
+
+* See the https://github.com/eclipse-ee4j/batch-api/issues/110[Certification Request Issue], which includes other relevant info, like OS, JDK/JRE, etc.
+* The complete execution log is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.0.0-M7-tck-v2.0.0.tar.gz[here].
