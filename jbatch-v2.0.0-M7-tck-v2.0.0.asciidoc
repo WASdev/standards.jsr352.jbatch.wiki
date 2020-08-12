@@ -8,28 +8,34 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 
 == TCK Output Capture
 
-* *Results Summary:* 
-** *Java Version(s) Tested:*  Java 8, Java 11
+=== References
 
-*** **TestNG Test**, With Java 8
+* See the https://github.com/eclipse-ee4j/batch-api/issues/110[Certification Request Issue], which includes other relevant info, like OS, JDK/JRE, etc.
+* The complete execution log is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.0.0-M7-tck-v2.0.0.tar.gz[here].
+
+=== Results Summary
+
+* *Java Version(s) Tested:*  Java 8, Java 11
+
+** **TestNG Test**, With Java 8
 
    [testng] ===============================================
    [testng] Jakarta Batch TCK SE
    [testng] Total tests run: 152, Failures: 0, Skips: 0
    [testng] ===============================================
 
-*** **Signature Test**, With Java 8
+** **Signature Test**, With Java 8
 
   STATUS:Passed.
 
-*** **TestNG Test**, With Java 11
+** **TestNG Test**, With Java 11
 
    [testng] ===============================================
    [testng] Jakarta Batch TCK SE
    [testng] Total tests run: 152, Failures: 0, Skips: 0
    [testng] ===============================================
 
-*** **Signature Test**, With Java 11
+** **Signature Test**, With Java 11
 
   STATUS:Passed.
 
@@ -37,18 +43,18 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 +
 **NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
 
-*** TCK ZIP
+** TCK ZIP
 
     SHA256(../jakarta.batch.official.tck-2.0.0.zip)= b5b58c483726eb24e1b217917ff44a65008a02350a3d5a8055d91ae4419109f5
 
-*** Compatible Implementation and Test Utilities
+** Compatible Implementation and Test Utilities
 
     SHA256(com.ibm.jbatch.container-2.0.0-M7.jar)= fd13fb29b8b8c20205237380f16311769b87c1673918155daca8d887461893c9
     SHA256(com.ibm.jbatch.spi-2.0.0-M7.jar)= a92681fd993b0ffef44b34e8b6b0a8f939be2047e91ad3d1973ce256c7e18c75
     SHA256(derby-10.10.1.1.jar)= 619ca69e8622c85b0c28dc743fff7d6e684ee3a0452972cec04d49cf1d4c7bcf
     SHA256(istack-commons-runtime-4.0.0-M3.jar)= 6e404473392de03fe29bb59c818e801b90c4341d50bc14d32fc55a1a2a304f03
     SHA256(jakarta.activation-2.0.0.jar)= db9c7e30f4d61ec33fd47942c9b7cf6e094025e7d5d8e20db73fce5a912a4366
-    SHA256(jakarta.batch-api-2.0.0.jar)= 201ca447b4d70c91009bdeb3995411ab541959e8f47cee9153a6ebc78954d1ce
+    SHA256(jakarta.batch-api-2.0.0.jar)= cfc9af4e7a65e46eff72ef635549fde52f5806eb9249910fbde72d90d6bef608
     SHA256(jakarta.enterprise.cdi-api-3.0.0.jar)= 74ec659d7cf73ccd97fffece9d89b6a09c0c64b09062c18e985fc447353601d7
     SHA256(jakarta.inject-api-2.0.0.jar)= 842ccf3b892aca3fbd384c99d1516a8b7c448c55cee560ab2724488016198706
     SHA256(jakarta.xml.bind-api-3.0.0.jar)= f25f53421e18e264f355634e8495301c2899be9d54b9cdccd29cd77db0033e85
@@ -69,9 +75,4 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 * Each image can be run and the TCK executed simply by executing the **how-to-run-tck-against-jbatch-script.sh** within a container created from the image, e.g.:
 ** `docker run -it scottkurz/jbatch-2.0-tck-run:jbatch-2.0.0-M7-openjdk11`
 ** `[java_user@f7bc294aa02f ~]$  ./how-to-run-tck-against-jbatch-script.sh`
-** _Look at, and manually analyze results_
-
-== REFERENCES
-
-* See the https://github.com/eclipse-ee4j/batch-api/issues/110[Certification Request Issue], which includes other relevant info, like OS, JDK/JRE, etc.
-* The complete execution log is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.0.0-M7-tck-v2.0.0.tar.gz[here].
+** _Requires manual analysis of results_
