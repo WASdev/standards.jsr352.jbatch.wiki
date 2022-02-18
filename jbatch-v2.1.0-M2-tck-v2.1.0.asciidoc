@@ -19,10 +19,11 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 
 ** **Runtime Tests**, With Java 11 
 
-181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
-  3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
+    181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
+      3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
+    for a final total of 178 runtime tests
 
-for a final total of 178 runtime tests
+(This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
 
 ** **Signature Test**, With Java11 
 
@@ -30,10 +31,11 @@ for a final total of 178 runtime tests
 
 ** **TestNG Test**, With Java 17
 
-181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
-  3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
+    181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
+      3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
+    for a final total of 178 runtime tests
 
-for a final total of 178 runtime tests
+(This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
 
 ** **Signature Test**, With Java 17
 
