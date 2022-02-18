@@ -22,23 +22,23 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
     181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
       3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
     for a final total of 178 runtime tests
-
-(This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
++
+*** (This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
 
 ** **Signature Test**, With Java11 
 
   [[1;34mINFO[m] /home/java_user/jkbatch/tckdir/jakarta.batch.official.tck-2.1.0/runners/sigtest/target/surefire-reports/sigtest/TEST-com.ibm.jbatch.tck.sigtest.exec-2.1.0.xml: 0 failures in /home/java_user/jkbatch/tckdir/jakarta.batch.official.tck-2.1.0/runners/sigtest/target/sigtest-copy/sigtest/sigtest-1.6-batch.standalone.tck.sig-2.1-se11-OpenJDK-J9
 
-** **TestNG Test**, With Java 17
+** **Runtime Tests**, With Java 17
 
     181 Tests Total ('core' execution) - 6 Tests Skipped ('core' execution) +
       3 Tests Total ('appbean' execution) - 0 Tests Skipped ('appbean' execution) 
     for a final total of 178 runtime tests
-
-(This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
++
+*** (This is not actual output copied and pasted from the execution, but just manually typed in this Wiki entry)
 
 ** **Signature Test**, With Java 17
-
++
   [[1;34mINFO[m] /home/java_user/jkbatch/tckdir/jakarta.batch.official.tck-2.1.0/runners/sigtest/target/surefire-reports/sigtest/TEST-com.ibm.jbatch.tck.sigtest.exec-2.1.0.xml: 0 failures in /home/java_user/jkbatch/tckdir/jakarta.batch.official.tck-2.1.0/runners/sigtest/target/sigtest-copy/sigtest/sigtest-1.6-batch.standalone.tck.sig-2.1-se17-TemurinHotSpot
 
 * **Fingerprints of binaries**
