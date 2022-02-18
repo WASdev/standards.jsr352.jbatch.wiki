@@ -56,9 +56,9 @@ for a final total of 178 runtime tests
 == How To Reproduce
 
 
-* We produce an https://hub.docker.com/repository/docker/scottkurz/jbatch-2.0-tck-run[image repository] with a set of four tags, covering each combination of OpenJDK 8, 11 with each of the HotSpot and OpenJ9 JVMs.
-** These were built with https://github.com/WASdev/standards.jsr352.jbatch/blob/master/tck-run/docker-build.sh[this] script, which customized the TCK template script for this exact run, at this level of each prereq.
-* Each image can be run and the TCK executed simply by executing the **how-to-run-tck-against-jbatch-script.sh** within a container created from the image, e.g.:
-** `docker run -it scottkurz/jbatch-2.0-tck-run:jbatch-2.0.0-M7-openjdk11`
-** `[java_user@f7bc294aa02f ~]$  ./how-to-run-tck-against-jbatch-script.sh`
+* We produce an https://hub.docker.com/repository/docker/scottkurz/jbatch-2.1-tck-run[image repository] with a set of four tags, covering each combination of Java 11, 17 with each of the IBM Semeru and Eclipse Temurin JDKs (to be clear, we use the IBM Semeru images for what we declare the 'official' runs above).
+** These were built with https://github.com/WASdev/standards.jsr352.jbatch/blob/master/tck-run/docker-build.sh[this] script, which installed Maven into a JDK base image, downloaded and extracted the TCK, and then executed the "runner" modules to run the TCK.
+* Within the image container, the TCK can be executed simply by executing the **run-tck-against-jbatch-script.sh** built inside to encapsulate these actions, e.g.:
+** `docker run -it scottkurz/jbatch-2.1-tck-run:jbatch-2.1.0-ibmsemeruruntime-open-17-jdk-centos7`
+** `[java_user@f7bc294aa02f ~]$  ./run-tck-against-jbatch-script.sh`
 ** _Requires manual analysis of results_
