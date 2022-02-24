@@ -45,18 +45,19 @@ https://download.eclipse.org/jakartabatch/tck/eftl/jakarta.batch.official.tck-2.
 +
 **NOTE**: These are _actual_ SHA 256 fingerprints detected during execution, and any verification that these are correct, valid, intended, etc. must be done separately, external to this execution.
 
+Copied and pasted from run logs:
+
 ** TCK ZIP
 
-    SHA256(jakarta.batch.official.tck-2.1.0.zip)= 3d9f2491a09a753ed05e5aef5fed1a58a851eef926f633f173936f923ce1db22
+    SHA256(jakarta.batch.official.tck-2.1.0.zip)= cb0cb0d59be2e59ec66e9638be2b5c78da7d03a8cfe675409e8749010e483e5c
 
 ** API and Compatible Implementation
 
-    SHA256(/home/java_user/.m2/repository/jakarta/batch/jakarta.batch-api/2.1.0/jakarta.batch-api-2.1.0.jar)= f03e482b027eb24ff548efaf7e67f450f821a647b9236e4f8ca5e2fa17b773e1
+    SHA256(/home/java_user/.m2/repository/jakarta/batch/jakarta.batch-api/2.1.0/jakarta.batch-api-2.1.0.jar)= 0fbefd00596e69d65d52d573751e2725bb3f5053f4e9276c4cf169e097659ec3
     SHA256(/home/java_user/.m2/repository/com/ibm/jbatch/com.ibm.jbatch.container/2.1.0-M2/com.ibm.jbatch.container-2.1.0-M2.jar)= cc2a733ee180c43d8df39c8af47c896c5fd05c3d56ea78c861071409c17c7f1f
     SHA256(/home/java_user/.m2/repository/com/ibm/jbatch/com.ibm.jbatch.spi/2.1.0-M2/com.ibm.jbatch.spi-2.1.0-M2.jar)= aeadefafaaf29d38cfd2a215b48010dc14dcea8f5da3b6fe880cb5674e361f15
 
 == How To Reproduce
-
 
 * We produce an https://hub.docker.com/repository/docker/scottkurz/jbatch-2.1-tck-run[image repository] with a set of four tags, covering each combination of Java 11, 17 with each of the IBM Semeru and Eclipse Temurin JDKs (to be clear, we use the IBM Semeru images for what we declare the 'official' runs above).
 ** These were built with https://github.com/WASdev/standards.jsr352.jbatch/blob/master/tck-run/docker-build.sh[this] script, which installed Maven into a JDK base image, downloaded and extracted the TCK, and then executed the "runner" modules to run the TCK.
