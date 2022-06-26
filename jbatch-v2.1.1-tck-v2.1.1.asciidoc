@@ -1,0 +1,25 @@
+== Reason for this update
+
+The v2.1 Jakarta Batch TCK was updated with a https://github.com/eclipse-ee4j/batch-tck/releases/tag/2.1.1[v2.1.1 service release] which, in response to a TCK challenge, kept all existing tests but modified some of the logic.  The intention was to allow all implementations that previously had been successfully run against the v2.1.0 TCK release to continue to pass when run against the v2.1.1 TCK.
+
+To verify this fact we executed the v2.1.1 TCK against this 'jbatch' implementation, now at the v2.1.1 implementation level.
+
+We share here a more limited set of results than the https://github.com/WASdev/standards.jsr352.jbatch/wiki/jbatch-v2.1.0-M2-tck-v2.1.0[original results] captured for the original compatibility certification request (CCR).     We will also add a note to the original https://github.com/eclipse-ee4j/batch-api/issues/197[CCR issue].
+
+== TCK Binary ran against
+
+Jakarta Batch TCK Version 2.1.1 - The final Version 2.1.1 TCK is available for official download at URL: https://download.eclipse.org/jakartaee/batch/2.1/jakarta.batch.official.tck-2.1.1.zip
+
+
+== Execution log
+
+* The execution log for this more limited run is archived for reference link:https://raw.githubusercontent.com/wiki/WASdev/standards.jsr352.jbatch/runlog-jbatch-v2.1.1-tck-v2.1.1.tar.gz[here].
+
+** TCK ZIP (matching sha256 at https://download.eclipse.org/jakartaee/batch/2.1/jakarta.batch.official.tck-2.1.1.zip.sha256).
+
+    SHA256(jakarta.batch.official.tck-2.1.1.zip)= 0dd8ca0f35cc696ea86d0dffaa1301cf2786806832ea1b2a491d528eaa57b3b7
+
+
+== Docker Hub
+
+* Added new ``jbatch-2.1.1.*` tags to https://hub.docker.com/repository/docker/scottkurz/jbatch-2.1-tck-run[image repository]
