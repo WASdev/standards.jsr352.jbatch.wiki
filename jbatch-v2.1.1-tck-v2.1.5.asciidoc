@@ -1,6 +1,6 @@
 == Reason for this update
 
-The v2.1 Jakarta Batch TCK was updated in https://github.com/eclipse-ee4j/batch-tck/releases/tag/2.1.5[v2.1.5 service release] which addressed a TCK challenge by excluding a test, and also added support for executing the TCK with Java 21. 
+The v2.1 Jakarta Batch TCK was updated in https://github.com/eclipse-ee4j/batch-tck/releases/tag/2.1.5[a v2.1.5 TCK update] which addressed a TCK challenge by excluding a test, and also added support for executing the TCK with Java 21. 
 
 To verify this fact we executed the v2.1.5 TCK against this 'jbatch' implementation, now at the v2.1.1 implementation level.
 
