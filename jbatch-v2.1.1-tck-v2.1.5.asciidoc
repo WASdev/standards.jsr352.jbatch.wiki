@@ -21,4 +21,4 @@ Jakarta Batch TCK Version 2.1.5 - The final Version 2.1.5 TCK is available for o
 
 == Docker Hub
 
-* Added new `jbatch-2.1.1.*` tag to https://hub.docker.com/repository/docker/scottkurz/jbatch-2.1-tck-run[image repository]
+* Added new `jbatch-2.1.1-ibm-semeru-runtimes-open-21-jdk` tag to https://hub.docker.com/repository/docker/scottkurz/jbatch-2.1-tck-run[image repository]
